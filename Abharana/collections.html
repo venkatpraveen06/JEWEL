@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Collections Archives | Abharana by Lakshmi</title>
+  <!-- Style Links -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <!-- Third Party Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Header -->
+  <header class="scrolled">
+    <div class="container">
+      <nav class="navbar" id="main-navbar">
+        <a href="/index.html" class="nav-brand">Abharana</a>
+        <ul class="nav-links">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/shop.html">Shop</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+          <button class="nav-icon-btn" id="search-btn"><i class="fas fa-search"></i></button>
+          <button class="nav-icon-btn" id="wishlist-btn"><i class="far fa-heart"></i><span class="wishlist-count">0</span></button>
+          <button class="nav-icon-btn" id="cart-btn"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+          <button class="nav-icon-btn" id="profile-btn"><i class="far fa-user"></i></button>
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Backdrop & Drawers -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  
+  <div class="drawer" id="wishlist-drawer">
+    <div class="drawer-header">
+      <h3>My Wishlist</h3>
+      <button class="drawer-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body"></div>
+  </div>
+
+  <div class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>Shopping Cart</h3>
+      <button class="drawer-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="drawer-footer-row">
+        <span class="lbl">Estimated Total:</span>
+        <span class="val" id="drawer-subtotal-val">Rs. 0</span>
+      </div>
+      <button class="btn btn-gold" onclick="window.location.href='/cart.html'" style="width: 100%; margin-bottom: 10px;">View Detailed Cart</button>
+      <button class="btn btn-primary" onclick="window.location.href='/checkout.html'" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay">
+    <button class="search-close" id="search-close"><i class="fas fa-times"></i></button>
+    <div class="search-box">
+      <input type="text" class="search-input" id="global-search-input" placeholder="Search our premium archives...">
+    </div>
+  </div>
+
+  <!-- Collections Header -->
+  <section class="section-padding" style="background-image: linear-gradient(rgba(17,17,17,0.7), rgba(74,30,30,0.8)), url('/assets/images/polki_bridal_set.jpg'); padding: 8rem 0 5rem 0; background-size:cover; background-position:center; text-align:center; color:#fff;">
+    <div class="container">
+      <h1 style="font-family:var(--font-heading); font-size:3rem; color:var(--primary-gold); text-transform:uppercase; margin-bottom:10px;">Luxury Collections</h1>
+      <p style="font-style:italic; font-family:var(--font-heading); opacity:0.9;">Curated royal archives categorised by styles and heritage lines</p>
+    </div>
+  </section>
+
+  <!-- Collections Showcase Grid -->
+  <section class="section-padding" style="background-color: var(--primary-ivory);">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Adornments Directory</h2>
+        <p>Pick a style family to begin your selection process</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;" id="collections-main-grid">
+        
+        <!-- Bridal Packages -->
+        <div class="mega-promo" style="height: 320px;" onclick="window.location.href='/shop.html?category=Bridal%20Sets'" data-aos="fade-up">
+          <img src="/assets/images/polki_bridal_set.jpg" class="mega-promo-img" alt="Bridal Sets">
+          <div class="mega-promo-overlay"></div>
+          <div class="mega-promo-content" style="cursor: pointer;">
+            <h3 style="font-family:var(--font-heading); color:#fff; font-size:1.6rem; margin-bottom:5px;">Bridal Packages</h3>
+            <p>Comprehensive sets including chokers, harams, tikka, jhumkas, and vaddanams.</p>
+          </div>
+        </div>
+
+        <!-- Temple Heritage -->
+        <div class="mega-promo" style="height: 320px;" onclick="window.location.href='/shop.html?category=Temple%20Jewellery'" data-aos="fade-up" data-aos-delay="50">
+          <img src="/assets/images/temple_bridal_set.jpg" class="mega-promo-img" alt="Temple sets">
+          <div class="mega-promo-overlay"></div>
+          <div class="mega-promo-content" style="cursor: pointer;">
+            <h3 style="font-family:var(--font-heading); color:#fff; font-size:1.6rem; margin-bottom:5px;">Temple Kemp Heritage</h3>
+            <p>Traditional carvings depicting deities with authentic ruby red Kemp overlays.</p>
+          </div>
+        </div>
+
+        <!-- Antique Gold -->
+        <div class="mega-promo" style="height: 320px;" onclick="window.location.href='/shop.html?category=Antique%20Jewellery'" data-aos="fade-up" data-aos-delay="100">
+          <img src="/assets/images/guttapusalu_haram.jpg" class="mega-promo-img" alt="Antique">
+          <div class="mega-promo-overlay"></div>
+          <div class="mega-promo-content" style="cursor: pointer;">
+            <h3 style="font-family:var(--font-heading); color:#fff; font-size:1.6rem; margin-bottom:5px;">Antique Gold Kemp</h3>
+            <p>South Indian classics, guttapusalu necklaces and matte-finish heavy harams.</p>
+          </div>
+        </div>
+
+        <!-- Polki Kundan -->
+        <div class="mega-promo" style="height: 320px;" onclick="window.location.href='/shop.html?category=Polki%20Collection'" data-aos="fade-up">
+          <img src="/assets/images/polki_chandbalis.jpg" class="mega-promo-img" alt="Polki">
+          <div class="mega-promo-overlay"></div>
+          <div class="mega-promo-content" style="cursor: pointer;">
+            <h3 style="font-family:var(--font-heading); color:#fff; font-size:1.6rem; margin-bottom:5px;">Nizam Polki Kundan</h3>
+            <p>Hyderabad's crown pieces showcasing uncut diamond setting and pearl strings.</p>
+          </div>
+        </div>
+
+        <!-- Victorian Fusion -->
+        <div class="mega-promo" style="height: 320px;" onclick="window.location.href='/shop.html?category=Victorian%20Jewellery'" data-aos="fade-up" data-aos-delay="50">
+          <img src="/assets/images/victorian_ruby.jpg" class="mega-promo-img" alt="Victorian">
+          <div class="mega-promo-overlay"></div>
+          <div class="mega-promo-content" style="cursor: pointer;">
+            <h3 style="font-family:var(--font-heading); color:#fff; font-size:1.6rem; margin-bottom:5px;">Victorian Fusion</h3>
+            <p>Blackened silver-plated diamonds and rubies for a sophisticated, contemporary look.</p>
+          </div>
+        </div>
+
+        <!-- Zambian Emeralds -->
+        <div class="mega-promo" style="height: 320px;" onclick="window.location.href='/shop.html?category=Emerald%20Collection'" data-aos="fade-up" data-aos-delay="100">
+          <img src="/assets/images/emerald_choker.jpg" class="mega-promo-img" alt="Emeralds">
+          <div class="mega-promo-overlay"></div>
+          <div class="mega-promo-content" style="cursor: pointer;">
+            <h3 style="font-family:var(--font-heading); color:#fff; font-size:1.6rem; margin-bottom:5px;">Zambian Emeralds</h3>
+            <p>Rich green emerald droplets mixed with Polki Kundan leaf frameworks.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <a href="/index.html" class="nav-brand" style="font-size: 2rem; display: block; margin-bottom: 15px;">Abharana</a>
+          <p>Abharana by Lakshmi premium occasion rentals delivers customized royal jewellery archives for brides across Hyderabad.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Collections</h3>
+          <ul>
+            <li><a href="/shop.html?category=Bridal%20Sets">Bridal Sets</a></li>
+            <li><a href="/shop.html?category=Temple%20Jewellery">Temple Kemp</a></li>
+            <li><a href="/shop.html?category=Antique%20Jewellery">Antique Gold</a></li>
+            <li><a href="/shop.html?category=Polki%20Collection">Nizam Polki</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/policies.html">Terms of Service</a></li>
+            <li><a href="/policies.html#refund">Refund Policies</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-newsletter">
+          <h3>Locate Us</h3>
+          <p>Luxurious Studio, Road No 10, Banjara Hills, Hyderabad - 500034</p>
+          <p>+91 91234 56789</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Abharana by Lakshmi Priya. All Rights Reserved.</span>
+        <span>Premium Frontend Design (Hyderabad)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/products.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="/js/animations.js"></script>
+</body>
+</html>

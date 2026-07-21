@@ -1,0 +1,8 @@
+[
+  { "name": "Bridal Sets", "slug": "bridal-sets", "image": "/assets/images/polki_bridal_set.jpg" },
+  { "name": "Temple Jewellery", "slug": "temple-jewellery", "image": "/assets/images/temple_bridal_set.jpg" },
+  { "name": "Antique Jewellery", "slug": "antique-jewellery", "image": "/assets/images/guttapusalu_haram.jpg" },
+  { "name": "Polki Collection", "slug": "polki-collection", "image": "/assets/images/polki_chandbalis.jpg" },
+  { "name": "Victorian Jewellery", "slug": "victorian-jewellery", "image": "/assets/images/victorian_ruby.jpg" },
+  { "name": "Emerald Collection", "slug": "emerald-collection", "image": "/assets/images/emerald_choker.jpg" }
+]

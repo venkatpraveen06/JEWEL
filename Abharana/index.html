@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abharana by Lakshmi | Premium Bridal & Occasion Jewellery Rentals Hyderabad</title>
+  <!-- SEO Tags -->
+  <meta name="description" content="Experience world-class luxury jewellery rentals in Hyderabad. Rent premium bridal sets, temple jewellery, antique Kundan, Polki chokers, Victorian rubies and diamonds. Handcrafted elegance by Lakshmi.">
+  <meta name="keywords" content="jewellery rental Hyderabad, bridal jewellery on rent, rent wedding jewellery, temple jewellery Hyderabad, polki choker, rent kundan, Abharana Lakshmi Priya">
+  <!-- Style Links -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <!-- Third Party Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+
+  <!-- 1. Luxury Loading Screen -->
+  <div id="page-loader">
+    <div class="loader-logo-container">
+      <div class="loader-logo-title">Abharana</div>
+      <div class="loader-logo-subtitle">by Lakshmi</div>
+      <div class="loader-line"></div>
+    </div>
+  </div>
+
+  <!-- 2. Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- 3. Sticky Header & Navbar -->
+  <header>
+    <div class="container">
+      <nav class="navbar" id="main-navbar">
+        <a href="/index.html" class="nav-brand">Abharana</a>
+        
+        <!-- Standard Desktop Nav Links -->
+        <ul class="nav-links">
+          <li><a href="/index.html">Home</a></li>
+          <li class="has-mega-menu">
+            <a href="/shop.html">Shop <i class="fas fa-chevron-down" style="font-size:0.7rem; margin-left:2px;"></i></a>
+            <!-- Mega Menu -->
+            <div class="mega-menu">
+              <div class="container" style="display: grid; grid-template-columns: repeat(4, 1fr) 1.2fr; gap: 2rem; width: 100%;">
+                <div class="mega-col">
+                  <h3>Collections</h3>
+                  <ul>
+                    <li><a href="/shop.html?category=Bridal%20Sets">Bridal Packages</a></li>
+                    <li><a href="/shop.html?category=Temple%20Jewellery">Temple Heritage</a></li>
+                    <li><a href="/shop.html?category=Antique%20Jewellery">Antique Kemp</a></li>
+                    <li><a href="/shop.html?category=Polki%20Collection">Royal Polki Kundan</a></li>
+                    <li><a href="/shop.html?category=Victorian%20Jewellery">Victorian Fusion</a></li>
+                    <li><a href="/shop.html?category=Emerald%20Collection">Zambian Emeralds</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h3>By Occasion</h3>
+                  <ul>
+                    <li><a href="/shop.html?occasion=Wedding">Bridal & Muhurtham</a></li>
+                    <li><a href="/shop.html?occasion=Reception">Reception Glam</a></li>
+                    <li><a href="/shop.html?occasion=Engagement">Engagement Shimmer</a></li>
+                    <li><a href="/shop.html?occasion=Sangeet">Sangeet Beats</a></li>
+                    <li><a href="/shop.html?occasion=Festive">Festive Splendor</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h3>By Category</h3>
+                  <ul>
+                    <li><a href="/shop.html">Necklaces & Chokers</a></li>
+                    <li><a href="/shop.html">Heavy Harams</a></li>
+                    <li><a href="/shop.html">Vaddanams (Waistbelts)</a></li>
+                    <li><a href="/shop.html">Heavy Kada Bangles</a></li>
+                    <li><a href="/shop.html">Chandbalis & Jhumkas</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h3>Company</h3>
+                  <ul>
+                    <li><a href="/about.html">Brand Story</a></li>
+                    <li><a href="/about.html#founders-note">Founder's Note</a></li>
+                    <li><a href="/about.html#rental-timeline">How it Works</a></li>
+                    <li><a href="/policies.html">Rental Policies</a></li>
+                    <li><a href="/contact.html">Styling Support</a></li>
+                  </ul>
+                </div>
+                <div class="mega-promo">
+                  <img src="/assets/images/polki_bridal_set.jpg" class="mega-promo-img" alt="Bridal consultations">
+                  <div class="mega-promo-overlay"></div>
+                  <div class="mega-promo-content">
+                    <h4>Bespoke Consultations</h4>
+                    <p>Book a styling appointment with Lakshmi Priya.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Action Icons -->
+        <div class="nav-icons">
+          <button class="nav-icon-btn" id="search-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+          <button class="nav-icon-btn" id="wishlist-btn" aria-label="Wishlist"><i class="far fa-heart"></i><span class="wishlist-count">0</span></button>
+          <button class="nav-icon-btn" id="cart-btn" aria-label="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+          <button class="nav-icon-btn" id="profile-btn" aria-label="Profile"><i class="far fa-user"></i></button>
+          <button class="nav-icon-btn" id="theme-toggle" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
+          <button class="hamburger-btn" id="hamburger-btn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <ul>
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/shop.html">Shop Catalog</a></li>
+      <li><a href="/about.html">Our Story</a></li>
+      <li><a href="/policies.html">Rental Policy</a></li>
+      <li><a href="/contact.html">Contact Us</a></li>
+      <li><a href="/dashboard/dashboard.html">My Dashboard</a></li>
+    </ul>
+  </div>
+
+  <!-- 4. Global Drawers -->
+  <!-- Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  
+  <!-- Wishlist Drawer -->
+  <div class="drawer" id="wishlist-drawer">
+    <div class="drawer-header">
+      <h3>My Wishlist</h3>
+      <button class="drawer-close" aria-label="Close Drawer"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body">
+      <!-- Loaded dynamically via js -->
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>Shopping Cart</h3>
+      <button class="drawer-close" aria-label="Close Drawer"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body">
+      <!-- Loaded dynamically via js -->
+    </div>
+    <div class="drawer-footer">
+      <div class="drawer-footer-row">
+        <span class="lbl">Estimated Total:</span>
+        <span class="val" id="drawer-subtotal-val">Rs. 0</span>
+      </div>
+      <button class="btn btn-gold" onclick="window.location.href='/cart.html'" style="width: 100%; margin-bottom: 10px;">View Detailed Cart</button>
+      <button class="btn btn-primary" onclick="window.location.href='/checkout.html'" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- 5. Search Overlay fullscreen -->
+  <div id="search-overlay">
+    <button class="search-close" id="search-close" aria-label="Close Search"><i class="fas fa-times"></i></button>
+    <div class="search-box">
+      <input type="text" class="search-input" id="global-search-input" placeholder="Search our premium archives..." autofocus>
+      <p style="color: rgba(255,255,255,0.6); margin-top: 15px; font-size: 0.9rem;">Press Enter to search</p>
+    </div>
+  </div>
+
+  <!-- 6. User Auth Dialog Modals -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="auth-modal-close" aria-label="Close"><i class="fas fa-times"></i></button>
+      <div class="modal-logo">
+        <h2 style="font-family: var(--font-heading); color: var(--primary-gold); letter-spacing: 2px;">Abharana</h2>
+        <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:3px;">by Lakshmi</span>
+      </div>
+      <h3 class="modal-title" id="auth-title">Login / Register</h3>
+      
+      <!-- Phone Login Form -->
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-phone">Enter Mobile Number</label>
+          <input type="tel" id="login-phone" class="form-control" placeholder="e.g. 9123456789 (Use this for Customer, 9876543210 for Admin)" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Verification OTP</button>
+      </form>
+
+      <!-- OTP Verification Form (Hidden Initially) -->
+      <div id="otp-section" style="display: none;">
+        <form id="otp-form">
+          <div class="form-group">
+            <label for="otp-val">Enter 6-digit OTP code</label>
+            <input type="text" id="otp-val" class="form-control" placeholder="Use 123456" maxlength="6" required>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%;">Verify & Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Hero Section Slider -->
+  <section class="hero-section" style="background-image: linear-gradient(rgba(17,17,17,0.45), rgba(74,30,30,0.55)), url('/assets/images/hero_banner.jpg'); height: 90vh; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: #FFFFFF;">
+    <div class="container">
+      <div class="hero-content" style="max-width: 800px; margin: 0 auto;">
+        <span style="font-family: var(--font-body); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 4px; color: var(--primary-gold); display: block; margin-bottom: 15px;">Lakshmi Priya's Handcrafted Heritage</span>
+        <h1 style="font-size: 3.5rem; text-transform: uppercase; color: #FFFFFF; letter-spacing: 2px; margin-bottom: 20px; line-height: 1.2;">Wear Royalty.<br>Rent Elegance.</h1>
+        <p style="font-size: 1.15rem; opacity: 0.9; font-weight: 300; margin-bottom: 2.5rem; font-family: var(--font-heading); font-style: italic;">Premium Bridal & Occasion Jewellery Rentals in Hyderabad</p>
+        <div class="btn-group" style="display: flex; gap: 15px; justify-content: center;">
+          <a href="/shop.html" class="btn btn-gold">Explore Collections</a>
+          <a href="/about.html" class="btn btn-outline-white">Our Brand Story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Featured Collections -->
+  <section class="section-padding" style="background-color: var(--primary-ivory-light);">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Premium Collections</h2>
+        <p>Hand-picked, sanitized masterworks crafted for your big events</p>
+      </div>
+      <div class="collections-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+        
+        <!-- Col 1 -->
+        <div class="mega-promo" style="height: 380px;" data-aos="fade-up">
+          <img src="/assets/images/polki_bridal_set.jpg" class="mega-promo-img" alt="Bridal packages">
+          <div class="mega-promo-overlay"></div>
+          <div class="mega-promo-content">
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--primary-gold); display: block; margin-bottom: 5px;">Muhurtham & Ceremony</span>
+            <h3 style="font-family: var(--font-heading); color: #fff; font-size: 1.8rem; margin-bottom: 10px;">Bridal Packages</h3>
+            <a href="/shop.html?category=Bridal%20Sets" class="btn btn-gold" style="padding: 0.6rem 1.5rem; font-size: 0.7rem;">Explore Packages</a>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="mega-promo" style="height: 380px;" data-aos="fade-up" data-aos-delay="100">
+          <img src="/assets/images/temple_bridal_set.jpg" class="mega-promo-img" alt="Temple sets">
+          <div class="mega-promo-overlay"></div>
+          <div class="mega-promo-content">
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--primary-gold); display: block; margin-bottom: 5px;">Classical Kemp Art</span>
+            <h3 style="font-family: var(--font-heading); color: #fff; font-size: 1.8rem; margin-bottom: 10px;">Temple Heritage</h3>
+            <a href="/shop.html?category=Temple%20Jewellery" class="btn btn-gold" style="padding: 0.6rem 1.5rem; font-size: 0.7rem;">Explore Temple</a>
+          </div>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="mega-promo" style="height: 380px;" data-aos="fade-up" data-aos-delay="200">
+          <img src="/assets/images/emerald_choker.jpg" class="mega-promo-img" alt="Emerald choker">
+          <div class="mega-promo-overlay"></div>
+          <div class="mega-promo-content">
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--primary-gold); display: block; margin-bottom: 5px;">Reception & Sangeet</span>
+            <h3 style="font-family: var(--font-heading); color: #fff; font-size: 1.8rem; margin-bottom: 10px;">Emerald & Polki</h3>
+            <a href="/shop.html?category=Emerald%20Collection" class="btn btn-gold" style="padding: 0.6rem 1.5rem; font-size: 0.7rem;">Explore Emerald</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Why Choose Us -->
+  <section class="section-padding" style="background-color: var(--primary-ivory);">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Why Choose Abharana</h2>
+        <p>Premium rental experience, crafted with elite bridal styling support</p>
+      </div>
+      <div class="why-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+        
+        <!-- Card 1 -->
+        <div class="why-card" style="text-align: center; padding: 2rem; background: var(--primary-ivory-light); border-radius: var(--border-radius-md); border: 1px solid rgba(74,30,30,0.05);" data-aos="fade-up">
+          <div class="stats-icon" style="margin: 0 auto 20px auto;"><i class="fas fa-gem"></i></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 10px;">Premium Quality</h3>
+          <p style="font-size: 0.85rem; opacity: 0.8;">Genuine gold leaf framing, Kemp stones, and Zambian emerald cuts.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="why-card" style="text-align: center; padding: 2rem; background: var(--primary-ivory-light); border-radius: var(--border-radius-md); border: 1px solid rgba(74,30,30,0.05);" data-aos="fade-up" data-aos-delay="100">
+          <div class="stats-icon" style="margin: 0 auto 20px auto;"><i class="fas fa-sparkles"></i></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 10px;">100% Sanitized</h3>
+          <p style="font-size: 0.85rem; opacity: 0.8;">Deep ultrasonic sanitization and fresh gold polish plating for every client.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="why-card" style="text-align: center; padding: 2rem; background: var(--primary-ivory-light); border-radius: var(--border-radius-md); border: 1px solid rgba(74,30,30,0.05);" data-aos="fade-up" data-aos-delay="200">
+          <div class="stats-icon" style="margin: 0 auto 20px auto;"><i class="fas fa-calendar-check"></i></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 10px;">Flexible Rental</h3>
+          <p style="font-size: 0.85rem; opacity: 0.8;">Choose durations from 3 days to 30 days, easily extendable.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="why-card" style="text-align: center; padding: 2rem; background: var(--primary-ivory-light); border-radius: var(--border-radius-md); border: 1px solid rgba(74,30,30,0.05);" data-aos="fade-up" data-aos-delay="300">
+          <div class="stats-icon" style="margin: 0 auto 20px auto;"><i class="fas fa-crown"></i></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 10px;">Styling Consultations</h3>
+          <p style="font-size: 0.85rem; opacity: 0.8;">Personalized mix-and-match advice by founder Lakshmi Priya on WhatsApp.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Trending Jewellery (Dynamically Placed by JS) -->
+  <section class="section-padding" style="background-color: var(--primary-ivory-light);">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Trending Masterworks</h2>
+        <p>Most beloved choices by Hyderabad's royal brides this season</p>
+      </div>
+      
+      <div id="trending-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem;">
+        <!-- Hydrated dynamically by js/home.js or similar -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Bridal Package cards comparison -->
+  <section class="section-padding" style="background-color: var(--primary-ivory);">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Royal Bridal Packages</h2>
+        <p>Premium curated packages with complimentary matching accessories</p>
+      </div>
+      <div class="why-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+        
+        <!-- Package 1 -->
+        <div style="background-color: var(--primary-ivory-light); border: 1px solid rgba(74,30,30,0.08); border-radius: var(--border-radius-md); padding: 2rem 1.5rem; text-align: center; border-top: 4px solid #C0C0C0;" data-aos="fade-up">
+          <span style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:#9c9c9c;">Premium Silver</span>
+          <h3 style="font-size:1.6rem; color:var(--primary-maroon-dark); margin: 10px 0;">Rs. 15,000 / event</h3>
+          <ul style="list-style:none; padding: 1.5rem 0; display:flex; flex-direction:column; gap:8px; font-size:0.85rem; text-align:left;">
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> 1 Heavy Choker Set</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> Matching Earrings</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> Simple Maang Tikka</li>
+            <li><i class="fas fa-times" style="color:var(--color-danger); margin-right:8px; width:12px;"></i> No Vaddanam included</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> 3 Days Duration</li>
+          </ul>
+          <button class="btn btn-primary" onclick="window.location.href='/shop.html'" style="width:100%; font-size:0.7rem; padding:0.6rem;">Book Package</button>
+        </div>
+
+        <!-- Package 2 -->
+        <div style="background-color: var(--primary-ivory-light); border: 1.5px solid var(--primary-gold); border-radius: var(--border-radius-md); padding: 2rem 1.5rem; text-align: center; position:relative; transform:scale(1.03); box-shadow:var(--shadow-md); border-top: 4px solid var(--primary-gold);" data-aos="fade-up" data-aos-delay="100">
+          <div style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--primary-gold); color:var(--primary-maroon-dark); font-size:0.6rem; font-weight:700; text-transform:uppercase; padding:3px 12px; border-radius:50px; letter-spacing:1px;">Most Popular</div>
+          <span style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:var(--primary-gold-dark);">Royal Gold</span>
+          <h3 style="font-size:1.6rem; color:var(--primary-maroon-dark); margin: 10px 0;">Rs. 25,000 / event</h3>
+          <ul style="list-style:none; padding: 1.5rem 0; display:flex; flex-direction:column; gap:8px; font-size:0.85rem; text-align:left;">
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> 1 Choker + 1 Long Haram</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> Heavy Jhumkas & Saharas</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> Heavy Maang Tikka & Nath</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> Vaddanam (Waistbelt)</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> 4 Days Duration</li>
+          </ul>
+          <button class="btn btn-gold" onclick="window.location.href='/shop.html'" style="width:100%; font-size:0.7rem; padding:0.6rem;">Book Package</button>
+        </div>
+
+        <!-- Package 3 -->
+        <div style="background-color: var(--primary-ivory-light); border: 1px solid rgba(74,30,30,0.08); border-radius: var(--border-radius-md); padding: 2rem 1.5rem; text-align: center; border-top: 4px solid #E5E4E2;" data-aos="fade-up" data-aos-delay="200">
+          <span style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:#858380;">Elite Diamond</span>
+          <h3 style="font-size:1.6rem; color:var(--primary-maroon-dark); margin: 10px 0;">Rs. 35,000 / event</h3>
+          <ul style="list-style:none; padding: 1.5rem 0; display:flex; flex-direction:column; gap:8px; font-size:0.85rem; text-align:left;">
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> Uncut Diamond Choker Set</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> Diamond Kada Bangles Set</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> Matching Waistbelt</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> Premium Armlets (Bajuband)</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> 4 Days Duration</li>
+          </ul>
+          <button class="btn btn-primary" onclick="window.location.href='/shop.html'" style="width:100%; font-size:0.7rem; padding:0.6rem;">Book Package</button>
+        </div>
+
+        <!-- Package 4 -->
+        <div style="background-color: var(--primary-maroon); border: 1px solid var(--primary-gold); border-radius: var(--border-radius-md); padding: 2rem 1.5rem; text-align: center; color:#FFFFFF; border-top: 4px solid var(--primary-gold);" data-aos="fade-up" data-aos-delay="300">
+          <span style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:var(--primary-gold);">Heritage Emperor</span>
+          <h3 style="font-size:1.6rem; color:var(--primary-gold); margin: 10px 0;">Rs. 50,000 / event</h3>
+          <ul style="list-style:none; padding: 1.5rem 0; display:flex; flex-direction:column; gap:8px; font-size:0.85rem; text-align:left; color:rgba(255,255,255,0.85);">
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> Two Grand Heavy Bridal Sets</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> Complete Sets of Kada & Bangles</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> 22k Gold Polish Plating</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> In-Person Styling Consultation</li>
+            <li><i class="fas fa-check text-gold" style="color:var(--primary-gold); margin-right:8px;"></i> 5 Days Duration</li>
+          </ul>
+          <button class="btn btn-gold" onclick="window.location.href='/shop.html'" style="width:100%; font-size:0.7rem; padding:0.6rem;">Book Package</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Testimonials -->
+  <section class="section-padding" style="background-color: var(--primary-ivory-light);">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Client Testimonials</h2>
+        <p>Words of absolute trust from our beautiful Hyderabad brides</p>
+      </div>
+      
+      <div id="testimonial-container" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+        <!-- Loaded dynamically via js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Client Masonry Gallery -->
+  <section class="section-padding" style="background-color: var(--primary-ivory);">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Brides of Abharana</h2>
+        <p>Stunning moments captured of brides wearing our heritage pieces</p>
+      </div>
+
+      <!-- Filters -->
+      <div style="display: flex; gap: 15px; justify-content: center; margin-bottom: 2.5rem;">
+        <button class="btn btn-gold filter-tab active" data-category="all" style="padding: 0.5rem 1.2rem; font-size: 0.7rem;">All Looks</button>
+        <button class="btn btn-outline-white filter-tab" data-category="bridal" style="padding: 0.5rem 1.2rem; font-size: 0.7rem; border-color: rgba(74,30,30,0.1); color: var(--primary-maroon);">Bridal</button>
+        <button class="btn btn-outline-white filter-tab" data-category="reception" style="padding: 0.5rem 1.2rem; font-size: 0.7rem; border-color: rgba(74,30,30,0.1); color: var(--primary-maroon);">Reception</button>
+        <button class="btn btn-outline-white filter-tab" data-category="traditional" style="padding: 0.5rem 1.2rem; font-size: 0.7rem; border-color: rgba(74,30,30,0.1); color: var(--primary-maroon);">Traditional</button>
+      </div>
+
+      <div id="gallery-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. FAQ Accordion -->
+  <section class="section-padding" style="background-color: var(--primary-ivory-light);">
+    <div class="container" style="max-width: 800px;">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Frequently Asked Questions</h2>
+        <p>Find quick answers about our luxury rental process and terms</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+        
+        <!-- Item 1 -->
+        <div class="faq-item" style="border: 1px solid rgba(74, 30, 30, 0.08); border-radius: var(--border-radius-sm); overflow: hidden; background: var(--primary-ivory-light);">
+          <div class="faq-header" style="padding: 1.2rem 1.5rem; background: var(--primary-ivory-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600;">
+            How does the rental duration process work?
+            <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+          </div>
+          <div class="faq-content" style="padding: 1.5rem; display: none; font-size: 0.9rem; border-top: 1px solid rgba(0,0,0,0.05);">
+            Our standard rental duration is 3 days. Day 1 is delivery/pickup, Day 2 is your special event day, and Day 3 is when returns are made. You can choose to extend this up to 30 days during booking.
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="faq-item" style="border: 1px solid rgba(74, 30, 30, 0.08); border-radius: var(--border-radius-sm); overflow: hidden; background: var(--primary-ivory-light);">
+          <div class="faq-header" style="padding: 1.2rem 1.5rem; background: var(--primary-ivory-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600;">
+            Is there a refundable security deposit required?
+            <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+          </div>
+          <div class="faq-content" style="padding: 1.5rem; display: none; font-size: 0.9rem; border-top: 1px solid rgba(0,0,0,0.05);">
+            Yes, every item requires a refundable security deposit which is held as insurance against theft or damage. The deposit is refunded in full within 48 hours of return, post sanitization and verification of product integrity.
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="faq-item" style="border: 1px solid rgba(74, 30, 30, 0.08); border-radius: var(--border-radius-sm); overflow: hidden; background: var(--primary-ivory-light);">
+          <div class="faq-header" style="padding: 1.2rem 1.5rem; background: var(--primary-ivory-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600;">
+            How are products sanitized?
+            <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+          </div>
+          <div class="faq-content" style="padding: 1.5rem; display: none; font-size: 0.9rem; border-top: 1px solid rgba(0,0,0,0.05);">
+            We maintain medical-grade safety standards. Each jewellery item undergoes deep ultrasonic cleaning, alcohol sanitization, and is freshly electroplated with high-finish gold lacquer before packaging in sealed moisture-free cases.
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="faq-item" style="border: 1px solid rgba(74, 30, 30, 0.08); border-radius: var(--border-radius-sm); overflow: hidden; background: var(--primary-ivory-light);">
+          <div class="faq-header" style="padding: 1.2rem 1.5rem; background: var(--primary-ivory-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600;">
+            What is the policy for damages or missing stones?
+            <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+          </div>
+          <div class="faq-content" style="padding: 1.5rem; display: none; font-size: 0.9rem; border-top: 1px solid rgba(0,0,0,0.05);">
+            Minor wear-and-tear or loose stones are covered under standard sanitation processing. In case of major structural cracks or loss of entire clusters, repair charges are deducted from your security deposit, and the remainder is refunded.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Newsletter Signup -->
+  <section class="section-padding" style="background-color: var(--primary-maroon-dark); color:#fff; text-align:center;">
+    <div class="container" style="max-width: 600px;">
+      <h2 style="font-family: var(--font-heading); color: var(--primary-gold); font-size: 2.2rem; margin-bottom: 10px;">Join the Abharana Royals</h2>
+      <p style="opacity: 0.8; font-size: 0.95rem; margin-bottom: 2rem;">Subscribe to receive notifications on seasonal arrivals, exclusive discounts, and custom styling advice from Lakshmi Priya.</p>
+      
+      <form id="newsletter-form" class="newsletter-form" style="display: flex; gap: 10px;">
+        <input type="email" placeholder="Enter your royal email..." required style="padding: 0.8rem 1.5rem; flex-grow: 1; border-radius: var(--border-radius-sm); border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #fff;">
+        <button type="submit" class="btn btn-gold" style="padding: 0.8rem 2rem;">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 16. Luxury Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <a href="/index.html" class="nav-brand" style="font-size: 2rem; display: block; margin-bottom: 15px;">Abharana</a>
+          <p>Abharana by Lakshmi premium occasion rentals delivers customized royal jewellery archives for brides across Hyderabad, helping you look regal without purchase costs.</p>
+          <div class="footer-socials">
+            <a href="https://instagram.com" class="social-icon" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://facebook.com" class="social-icon" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://pinterest.com" class="social-icon" target="_blank"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Occasions</h3>
+          <ul>
+            <li><a href="/shop.html?occasion=Wedding">Wedding Muhurtham</a></li>
+            <li><a href="/shop.html?occasion=Reception">Reception Evening</a></li>
+            <li><a href="/shop.html?occasion=Engagement">Engagement Shimmer</a></li>
+            <li><a href="/shop.html?occasion=Sangeet">Sangeet styling</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/about.html">Our Story</a></li>
+            <li><a href="/policies.html">Rental Terms</a></li>
+            <li><a href="/policies.html#refund">Refund Policies</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-newsletter">
+          <h3>Locate Us</h3>
+          <p>Luxurious Studio, Road No 10, Banjara Hills, Hyderabad, Telangana - 500034</p>
+          <p><i class="fas fa-phone-alt" style="margin-right:8px; color:var(--primary-gold);"></i> +91 91234 56789</p>
+          <p><i class="fas fa-envelope" style="margin-right:8px; color:var(--primary-gold);"></i> styling@abharana.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Abharana by Lakshmi Priya. All Rights Reserved.</span>
+        <span>Premium Frontend Design (Hyderabad)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 17. Floating Controls -->
+  <!-- Floating WhatsApp -->
+  <div class="floating-whatsapp" onclick="window.open('https://wa.me/919123456789?text=Hello%20Lakshmi%20Priya,%20I%20would%20like%20to%20consult%20for%20bridal%20jewellery%20rentals.', '_blank')">
+    <i class="fab fa-whatsapp"></i>
+  </div>
+
+  <!-- Back to top -->
+  <div id="back-to-top">
+    <i class="fas fa-chevron-up"></i>
+  </div>
+
+  <!-- Cookie Banner -->
+  <div id="cookie-banner">
+    <div class="cookie-content">
+      <h4 style="font-family: var(--font-heading); color: var(--primary-gold); margin-bottom: 5px;">Royal Styling Cookies</h4>
+      <p>We use premium cookies to analyze website traffic and offer tailored bridal recommendation algorithms.</p>
+    </div>
+    <div class="cookie-btn-group">
+      <button class="btn btn-gold" id="accept-cookies">Accept</button>
+    </div>
+  </div>
+
+  <!-- QuickView Product Modal Container -->
+  <div class="modal-overlay" id="quickview-modal">
+    <div class="modal-content" style="max-width: 800px; padding: 2.5rem;">
+      <button class="modal-close" onclick="document.getElementById('quickview-modal').classList.remove('active')" aria-label="Close"><i class="fas fa-times"></i></button>
+      <div id="quickview-modal-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Logic Scripts -->
+  <script src="/js/products.js"></script>
+  <script src="/js/app.js"></script>
+  <!-- Home Page Specific JS logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. FAQ Accordion toggle
+      const faqHeaders = document.querySelectorAll('.faq-header');
+      faqHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+          const item = header.parentElement;
+          const content = item.querySelector('.faq-content');
+          const isVisible = content.style.display === 'block';
+          
+          // Collapse others
+          document.querySelectorAll('.faq-content').forEach(c => c.style.display = 'none');
+          document.querySelectorAll('.faq-header i').forEach(icon => icon.className = 'fas fa-chevron-down');
+
+          if (!isVisible) {
+            content.style.display = 'block';
+            header.querySelector('i').className = 'fas fa-chevron-up';
+          }
+        });
+      });
+
+      // 2. Render Testimonials
+      const testContainer = document.getElementById('testimonial-container');
+      if (testContainer) {
+        const list = JSON.parse(localStorage.getItem('abharana_testimonials')) || fallbackTestimonials;
+        testContainer.innerHTML = list.slice(0, 3).map(item => `
+          <div style="background-color: var(--primary-ivory-light); border: 1px solid rgba(74,30,30,0.05); padding: 2rem; border-radius: var(--border-radius-md); text-align: center;">
+            <div style="margin-bottom: 15px;">
+              ${'<i class="fas fa-star" style="color:var(--primary-gold); margin-right:2px;"></i>'.repeat(item.rating)}
+              ${'<i class="far fa-star" style="color:var(--primary-gold); margin-right:2px;"></i>'.repeat(5 - item.rating)}
+            </div>
+            <p style="font-size: 0.9rem; opacity: 0.8; font-style: italic; margin-bottom: 1.5rem;">"${item.comment}"</p>
+            <h4 style="font-family: var(--font-heading); color: var(--primary-maroon-dark);">${item.name}</h4>
+          </div>
+        `).join('');
+      }
+
+      // 3. Render Pinterest Client Gallery
+      const galleryData = [
+        { img: '/assets/images/polki_bridal_set.jpg', title: 'Traditional Royal Bride', category: 'bridal' },
+        { img: '/assets/images/emerald_choker.jpg', title: 'Sangeet Emerald Look', category: 'reception' },
+        { img: '/assets/images/lakshmi_vaddanam.jpg', title: 'Half Saree Occasion', category: 'traditional' },
+        { img: '/assets/images/polki_chandbalis.jpg', title: 'Mehendi Earring Charm', category: 'reception' },
+        { img: '/assets/images/guttapusalu_haram.jpg', title: 'Traditional Temple Wear', category: 'traditional' },
+        { img: '/assets/images/victorian_ruby.jpg', title: 'Classic Engagement Glam', category: 'bridal' }
+      ];
+
+      function renderGallery(filter) {
+        const grid = document.getElementById('gallery-grid');
+        if (!grid) return;
+
+        const filtered = filter === 'all' ? galleryData : galleryData.filter(item => item.category === filter);
+        grid.innerHTML = filtered.map(item => `
+          <div style="position: relative; overflow: hidden; border-radius: var(--border-radius-sm); border: 1px solid rgba(74,30,30,0.05); height: 260px; cursor: pointer;">
+            <img src="${item.img}" style="width:100%; height:100%; object-fit:cover; transition: transform var(--transition-slow);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1.0)'" alt="${item.title}">
+            <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 1.5rem; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: #fff;">
+              <h4 style="font-family: var(--font-heading); color: var(--primary-gold); font-size:1.1rem; margin-bottom:2px;">${item.title}</h4>
+              <span style="font-size:0.75rem; text-transform:uppercase; opacity:0.8;">${item.category}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderGallery('all');
+
+      // Gallery Filters toggle
+      const tabs = document.querySelectorAll('.filter-tab');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.classList.remove('active', 'btn-gold');
+            t.classList.add('btn-outline-white');
+            t.style.color = 'var(--primary-maroon)';
+          });
+          tab.classList.add('active', 'btn-gold');
+          tab.classList.remove('btn-outline-white');
+          tab.style.color = 'var(--primary-maroon-dark)';
+          renderGallery(tab.getAttribute('data-category'));
+        });
+      });
+
+      // 4. Load Trending Items in grid
+      const trendingGrid = document.getElementById('trending-grid');
+      if (trendingGrid) {
+        const products = getAllProducts();
+        const trendList = products.filter(p => p.trending).slice(0, 4);
+
+        trendingGrid.innerHTML = trendList.map(p => {
+          const wishlist = JSON.parse(localStorage.getItem('abharana_wishlist')) || [];
+          const isWish = wishlist.includes(p.id);
+          const heart = isWish ? 'fas fa-heart text-gold' : 'far fa-heart';
+          return `
+            <div class="jewellery-card">
+              <div class="card-img-container">
+                <img src="${p.images[0]}" class="card-img" alt="${p.name}">
+                <div class="card-actions-overlay">
+                  <button class="overlay-btn" onclick="toggleWishlistItem(${p.id})"><i class="${heart}"></i></button>
+                  <button class="overlay-btn" onclick="quickViewProduct(${p.id})"><i class="fas fa-eye"></i></button>
+                </div>
+              </div>
+              <div class="card-body">
+                <span class="card-category">${p.category}</span>
+                <h3 class="card-title" onclick="window.location.href='/product.html?id=${p.id}'" style="cursor: pointer;">${p.name}</h3>
+                
+                <div class="card-prices">
+                  <div class="price-item">
+                    <span class="price-label">Rental (3 Days)</span>
+                    <span class="price-val" style="color: var(--primary-maroon-dark);">${formatCurrency(p.rental_price)}</span>
+                  </div>
+                  <div class="price-item" style="text-align: right;">
+                    <span class="price-label">Refundable Deposit</span>
+                    <span class="price-val" style="opacity: 0.7; font-size: 0.95rem;">${formatCurrency(p.security_deposit)}</span>
+                  </div>
+                </div>
+                
+                <div class="card-footer">
+                  <button class="btn btn-primary" onclick="window.location.href='/product.html?id=${p.id}'" style="width:100%;">Book Now</button>
+                  <button class="btn btn-gold" onclick="addDirectToCart(${p.id})"><i class="fas fa-shopping-bag"></i></button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Newsletter form submit
+      const nForm = document.getElementById('newsletter-form');
+      if (nForm) {
+        nForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          showToast('Subscribed to luxury styling updates!', 'success');
+          nForm.reset();
+        });
+      }
+    });
+  </script>
+  <!-- Motion Trigger Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="/js/animations.js"></script>
+</body>
+</html>

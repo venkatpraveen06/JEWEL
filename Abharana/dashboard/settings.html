@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Settings | Abharana by Lakshmi</title>
+  <!-- Style Links -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <!-- Third Party Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Sticky Top Header -->
+  <header class="scrolled">
+    <div class="container">
+      <nav class="navbar" style="padding: 0.8rem 0;">
+        <a href="/index.html" class="nav-brand">Abharana</a>
+        <div class="nav-icons">
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+          <a href="/index.html" class="btn btn-gold" onclick="logoutUser()" style="padding: 0.5rem 1.2rem; font-size: 0.7rem;">Logout</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="dashboard-wrapper" id="admin-dashboard-view">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="db-sidebar">
+      <div class="db-sidebar-brand">
+        <h3>Abharana Admin</h3>
+        <p>Luxury Command Panel</p>
+      </div>
+      <ul class="db-menu">
+        <li class="db-menu-item"><a href="/dashboard/inventory.html"><i class="fas fa-gem"></i> Inventory (CRUD)</a></li>
+        <li class="db-menu-item"><a href="/dashboard/orders.html"><i class="fas fa-shopping-bag"></i> Orders List</a></li>
+        <li class="db-menu-item"><a href="/dashboard/customers.html"><i class="fas fa-users"></i> Customer Roster</a></li>
+        <li class="db-menu-item"><a href="/dashboard/reviews.html"><i class="fas fa-star"></i> Reviews Moderation</a></li>
+        <li class="db-menu-item"><a href="/dashboard/coupons.html"><i class="fas fa-percentage"></i> Coupons Code</a></li>
+        <li class="db-menu-item"><a href="/dashboard/banners.html"><i class="fas fa-image"></i> Banners & Sliders</a></li>
+        <li class="db-menu-item"><a href="/dashboard/reports.html"><i class="fas fa-chart-line"></i> Sales Reports</a></li>
+        <li class="db-menu-item active"><a href="/dashboard/settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="db-main">
+      
+      <div class="db-navbar">
+        <div class="db-navbar-title">
+          <h2>Store Configuration Settings</h2>
+          <p>Manage rental duration rules, default security deposits multipliers, and client notifications toggles.</p>
+        </div>
+      </div>
+
+      <!-- Settings forms -->
+      <div style="max-width: 650px; background-color: var(--primary-ivory-light); padding: 2.5rem; border-radius: var(--border-radius-md); border: 1px solid rgba(74,30,30,0.05); box-shadow: var(--shadow-sm);">
+        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary-maroon-dark); text-transform: uppercase; border-bottom: 1.5px solid var(--primary-gold); padding-bottom: 5px; margin-bottom: 1.8rem; letter-spacing: 1px;">Studio Configuration</h3>
+        
+        <form id="settings-form" onsubmit="event.preventDefault(); showToast('Store configuration options updated successfully!', 'success');">
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div class="form-group">
+              <label>Currency Identifier</label>
+              <input type="text" class="form-control" value="INR (Rs.)" readonly style="opacity: 0.65; background-color: var(--primary-ivory-dark);">
+            </div>
+            <div class="form-group">
+              <label>Late Fee Multiplier</label>
+              <input type="text" class="form-control" value="1.0x daily rate/day" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div class="form-group">
+              <label>Min Rental Days Limit</label>
+              <input type="number" class="form-control" value="3" readonly style="opacity: 0.65; background-color: var(--primary-ivory-dark);">
+            </div>
+            <div class="form-group">
+              <label>Max Rental Days Limit</label>
+              <input type="number" class="form-control" value="30" required>
+            </div>
+          </div>
+
+          <!-- Notification Toggles -->
+          <div style="display:flex; flex-direction:column; gap:12px; margin-bottom: 2rem; border-top:1px solid rgba(0,0,0,0.05); padding-top:1.5rem;">
+            <h4 style="font-family:var(--font-heading); font-size: 1.05rem; margin-bottom: 5px;">Automated Alerts (Mocks)</h4>
+            <label class="switch-control">
+              <input type="checkbox" class="switch-input" checked>
+              <span class="switch-slider"></span>
+              <span style="font-size:0.8rem; font-weight:600;">Enable WhatsApp Order Confirmed SMS Alerts</span>
+            </label>
+            <label class="switch-control">
+              <input type="checkbox" class="switch-input" checked>
+              <span class="switch-slider"></span>
+              <span style="font-size:0.8rem; font-weight:600;">Email Invoice copy automatically</span>
+            </label>
+            <label class="switch-control">
+              <input type="checkbox" class="switch-input">
+              <span class="switch-slider"></span>
+              <span style="font-size:0.8rem; font-weight:600;">Notify before 24h of return date due</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.75rem; padding: 0.7rem;">Save Configurations</button>
+        </form>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/products.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

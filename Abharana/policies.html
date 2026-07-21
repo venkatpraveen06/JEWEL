@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policies & Rental Terms | Abharana by Lakshmi</title>
+  <!-- Style Links -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <!-- Third Party Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Header -->
+  <header class="scrolled">
+    <div class="container">
+      <nav class="navbar" id="main-navbar">
+        <a href="/index.html" class="nav-brand">Abharana</a>
+        <ul class="nav-links">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/shop.html">Shop</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+          <button class="nav-icon-btn" id="search-btn"><i class="fas fa-search"></i></button>
+          <button class="nav-icon-btn" id="wishlist-btn"><i class="far fa-heart"></i><span class="wishlist-count">0</span></button>
+          <button class="nav-icon-btn" id="cart-btn"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+          <button class="nav-icon-btn" id="profile-btn"><i class="far fa-user"></i></button>
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Backdrop & Drawers -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  
+  <div class="drawer" id="wishlist-drawer">
+    <div class="drawer-header">
+      <h3>My Wishlist</h3>
+      <button class="drawer-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body"></div>
+  </div>
+
+  <div class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>Shopping Cart</h3>
+      <button class="drawer-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="drawer-footer-row">
+        <span class="lbl">Estimated Total:</span>
+        <span class="val" id="drawer-subtotal-val">Rs. 0</span>
+      </div>
+      <button class="btn btn-gold" onclick="window.location.href='/cart.html'" style="width: 100%; margin-bottom: 10px;">View Detailed Cart</button>
+      <button class="btn btn-primary" onclick="window.location.href='/checkout.html'" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay">
+    <button class="search-close" id="search-close"><i class="fas fa-times"></i></button>
+    <div class="search-box">
+      <input type="text" class="search-input" id="global-search-input" placeholder="Search our premium archives...">
+    </div>
+  </div>
+
+  <!-- Policies main text -->
+  <section class="section-padding" style="padding-top: 140px; background-color: var(--primary-ivory);">
+    <div class="container" style="max-width: 850px;">
+      <h1 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--primary-maroon-dark); text-transform: uppercase; margin-bottom: 2.5rem; text-align: center;">Policies & Terms</h1>
+      
+      <div style="background-color: var(--primary-ivory-light); padding: 3rem; border-radius: var(--border-radius-md); border: 1px solid rgba(74,30,30,0.05); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 2.5rem; text-align: justify; font-size: 0.95rem; line-height: 1.7;">
+        
+        <!-- Section 1 -->
+        <div>
+          <h2 style="font-family: var(--font-heading); color: var(--primary-maroon-dark); font-size: 1.40rem; margin-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 5px;">1. Rental Damage Policy</h2>
+          <p style="margin-bottom: 8px;">Every jewellery piece is inspected in detail before dispatch. Customers are advised to record a short unboxing video of the sealed case on delivery for verification references.</p>
+          <p><strong>Minor wear-and-tear:</strong> Loose stones, broken strings, or minor lacquer stains are expected and will not be charged. They are covered under the cleaning/sanitation process.</p>
+          <p><strong>Major structural damage:</strong> Heavy frame bending, missing pearl clusters, or cracked gold plating will attract repair deductions from your security deposit. In case of complete loss or theft, the security deposit is forfeit.</p>
+        </div>
+
+        <!-- Section 2 -->
+        <div id="refund">
+          <h2 style="font-family: var(--font-heading); color: var(--primary-maroon-dark); font-size: 1.40rem; margin-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 5px;">2. Refund Policy</h2>
+          <p style="margin-bottom: 8px;">Refundable security deposits are processed immediately upon return of the rental items to our studio.</p>
+          <p>Once inspected for damages, the deposit refund is initiated via UPI or Netbanking. The amount will reflect in your account within <strong>24 to 48 hours</strong> of verification completion.</p>
+        </div>
+
+        <!-- Section 3 -->
+        <div>
+          <h2 style="font-family: var(--font-heading); color: var(--primary-maroon-dark); font-size: 1.40rem; margin-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 5px;">3. Booking Cancellations & Rescheduling</h2>
+          <p style="margin-bottom: 8px;">Wedding timelines change, and we understand. Bookings can be cancelled or rescheduled up to <strong>7 days before the event start date</strong> for a full refund of both rental fees and security deposits.</p>
+          <p>Cancellations made within 3-7 days of dispatch will attract a 25% cancellation charge on the rental subtotal. Cancellations within 48 hours are non-refundable (the security deposit remains fully refunded).</p>
+        </div>
+
+        <!-- Section 4 -->
+        <div>
+          <h2 style="font-family: var(--font-heading); color: var(--primary-maroon-dark); font-size: 1.40rem; margin-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 5px;">4. Shipping & Late Return Guidelines</h2>
+          <p style="margin-bottom: 8px;">We offer shipping delivery and pickup services across Hyderabad. Store pickups at our Banjara Hills studio are also free of charge.</p>
+          <p><strong>Late returns:</strong> A grace period of 12 hours is permitted on the scheduled return date. Beyond this, a late fee equivalent to the daily rental rate of the product will be deducted from your security deposit for each additional 24-hour delay.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <a href="/index.html" class="nav-brand" style="font-size: 2rem; display: block; margin-bottom: 15px;">Abharana</a>
+          <p>Abharana by Lakshmi premium occasion rentals delivers customized royal jewellery archives for brides across Hyderabad.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Collections</h3>
+          <ul>
+            <li><a href="/shop.html?category=Bridal%20Sets">Bridal Sets</a></li>
+            <li><a href="/shop.html?category=Temple%20Jewellery">Temple Kemp</a></li>
+            <li><a href="/shop.html?category=Antique%20Jewellery">Antique Gold</a></li>
+            <li><a href="/shop.html?category=Polki%20Collection">Nizam Polki</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/policies.html">Terms of Service</a></li>
+            <li><a href="/policies.html#refund">Refund Policies</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-newsletter">
+          <h3>Locate Us</h3>
+          <p>Luxurious Studio, Road No 10, Banjara Hills, Hyderabad - 500034</p>
+          <p>+91 91234 56789</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Abharana by Lakshmi Priya. All Rights Reserved.</span>
+        <span>Premium Frontend Design (Hyderabad)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/products.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="/js/animations.js"></script>
+</body>
+</html>

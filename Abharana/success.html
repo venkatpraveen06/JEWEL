@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed | Abharana by Lakshmi</title>
+  <!-- Style Links -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <style>
+    .invoice-card {
+      background-color: var(--primary-ivory-light);
+      padding: 3rem;
+      border-radius: var(--border-radius-md);
+      border: 1.5px solid var(--primary-gold);
+      max-width: 700px;
+      margin: 0 auto 3rem auto;
+      box-shadow: var(--shadow-lg);
+      color: var(--primary-black);
+    }
+    
+    /* Print overrides */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .invoice-card, .invoice-card * {
+        visibility: visible;
+      }
+      .invoice-card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+  <!-- Third Party Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress" class="no-print"></div>
+
+  <!-- Header -->
+  <header class="scrolled no-print">
+    <div class="container">
+      <nav class="navbar" id="main-navbar">
+        <a href="/index.html" class="nav-brand">Abharana</a>
+        <ul class="nav-links">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/shop.html">Shop</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+          <button class="nav-icon-btn" id="search-btn"><i class="fas fa-search"></i></button>
+          <button class="nav-icon-btn" id="wishlist-btn"><i class="far fa-heart"></i><span class="wishlist-count">0</span></button>
+          <button class="nav-icon-btn" id="cart-btn"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+          <button class="nav-icon-btn" id="profile-btn"><i class="far fa-user"></i></button>
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Success confirmation segment -->
+  <section class="section-padding" style="padding-top: 140px; background-color: var(--primary-ivory);">
+    <div class="container" style="text-align: center;">
+      
+      <div class="no-print" style="margin-bottom: 2rem;">
+        <div class="success-checkmark">
+          <i class="fas fa-check"></i>
+        </div>
+        <h1 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--primary-maroon-dark); text-transform: uppercase; margin-bottom: 8px;">Order Confirmed</h1>
+        <p style="font-family: var(--font-heading); font-style: italic; opacity: 0.8; font-size: 1.1rem; margin-bottom: 15px;">Your royal styling case has been reserved successfully!</p>
+        <p style="font-size: 0.85rem; max-width: 500px; margin: 0 auto; opacity: 0.7;">We have sent a copy of your invoice details to your phone on WhatsApp. Lakshmi Priya will get in touch shortly for bridal coordinate details.</p>
+      </div>
+
+      <!-- Invoice Receipt Slip (Hydrated dynamically) -->
+      <div class="invoice-card" id="invoice-card-container">
+        <!-- Rendered dynamically via js script -->
+      </div>
+
+      <!-- Footer action triggers -->
+      <div class="no-print" style="display: flex; gap: 15px; justify-content: center;">
+        <button class="btn btn-gold" onclick="window.print()"><i class="fas fa-print" style="margin-right:8px;"></i> Print Invoice</button>
+        <button class="btn btn-primary" onclick="window.location.href='/shop.html'">Continue Shopping</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer class="no-print">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0; text-align: center;">
+        <span style="margin: 0 auto;">&copy; 2026 Abharana by Lakshmi Priya. All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/products.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const invoiceContainer = document.getElementById('invoice-card-container');
+      if (!invoiceContainer) return;
+
+      const o = JSON.parse(localStorage.getItem('abharana_last_order'));
+      if (!o) {
+        invoiceContainer.innerHTML = `
+          <div style="text-align: center; padding: 2rem 0;">
+            <p>No recent order found in this browser session.</p>
+          </div>
+        `;
+        return;
+      }
+
+      invoiceContainer.innerHTML = `
+        <!-- Invoice Header -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--primary-gold); padding-bottom: 1.5rem; margin-bottom: 2rem;">
+          <div style="text-align: left;">
+            <h2 style="font-family: var(--font-heading); color: var(--primary-maroon-dark); font-size: 1.8rem; text-transform: uppercase; margin-bottom: 2px;">Abharana</h2>
+            <span style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 3px; display: block; margin-bottom: 10px;">by Lakshmi</span>
+            <p style="font-size: 0.75rem; opacity: 0.7;">Road No 10, Banjara Hills<br>Hyderabad - 500034<br>styling@abharana.com</p>
+          </div>
+          <div style="text-align: right;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.15rem; text-transform: uppercase; color: var(--primary-gold-dark); margin-bottom: 8px;">Rental Invoice</h3>
+            <p style="font-size: 0.8rem;"><strong>Invoice ID:</strong> #${o.id}</p>
+            <p style="font-size: 0.8rem;"><strong>Date:</strong> ${new Date(o.order_date).toLocaleDateString('en-IN')}</p>
+          </div>
+        </div>
+
+        <!-- Billing details grid -->
+        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; text-align: left; margin-bottom: 2.2rem; font-size: 0.85rem;">
+          <div>
+            <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-maroon-dark); margin-bottom: 6px;">Billed To:</h4>
+            <p style="font-size: 1rem; font-weight: 700; margin-bottom: 3px;">${o.customer_name}</p>
+            <p><strong>Mobile:</strong> ${o.customer_phone}</p>
+            <p><strong>Email:</strong> ${o.customer_email}</p>
+            <p><strong>Address:</strong> ${o.shipping_address}</p>
+          </div>
+          <div style="text-align: right;">
+            <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-maroon-dark); margin-bottom: 6px;">Booking Period:</h4>
+            <p><strong>Event Start Date:</strong> ${o.event_date}</p>
+            <p><strong>Return Date:</strong> ${o.return_date}</p>
+            <p><strong>Shipping Mode:</strong> ${o.delivery_option || 'Standard'}</p>
+            <p><strong>Payment Method:</strong> ${o.payment_method}</p>
+          </div>
+        </div>
+
+        <!-- Itemized Table -->
+        <table style="width: 100%; border-collapse: collapse; text-align: left; margin-bottom: 2rem; font-size: 0.85rem;">
+          <thead>
+            <tr style="border-bottom: 1.5px solid rgba(74,30,30,0.1);">
+              <th style="padding: 8px 0; text-transform: uppercase;">Product Detail</th>
+              <th style="padding: 8px 0; text-align: center; text-transform: uppercase;">Qty</th>
+              <th style="padding: 8px 0; text-align: center; text-transform: uppercase;">Days</th>
+              <th style="padding: 8px 0; text-align: right; text-transform: uppercase;">Rate/Day</th>
+              <th style="padding: 8px 0; text-align: right; text-transform: uppercase;">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${o.items.map(item => `
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                <td style="padding: 10px 0;"><strong>${item.name}</strong></td>
+                <td style="padding: 10px 0; text-align: center;">${item.quantity}</td>
+                <td style="padding: 10px 0; text-align: center;">${item.rental_days}</td>
+                <td style="padding: 10px 0; text-align: right;">${formatCurrency(item.rental_price)}</td>
+                <td style="padding: 10px 0; text-align: right;"><strong>${formatCurrency(item.rental_price * item.rental_days * item.quantity)}</strong></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+
+        <!-- Summary Tallies -->
+        <div style="border-top: 1.5px solid var(--primary-gold); padding-top: 1.2rem; text-align: right; font-size: 0.9rem; line-height: 1.6;">
+          <p style="margin-bottom: 4px;"><span style="opacity: 0.7;">Rental Fees:</span> <strong style="display:inline-block; min-width:120px;">${formatCurrency(o.subtotal)}</strong></p>
+          <p style="margin-bottom: 4px;"><span style="opacity: 0.7;">Security Deposits (Refundable):</span> <strong style="display:inline-block; min-width:120px;">${formatCurrency(o.security_deposit_total)}</strong></p>
+          ${o.discount > 0 ? `<p style="margin-bottom: 4px; color: var(--color-success);"><span style="opacity: 0.7;">Coupon Discount:</span> <strong style="display:inline-block; min-width:120px;">-${formatCurrency(o.discount)}</strong></p>` : ''}
+          <div style="border-top: 1px solid rgba(74,30,30,0.1); padding-top: 8px; margin-top: 8px;">
+            <h3 style="font-family: var(--font-heading); color: var(--primary-maroon-dark); font-size: 1.45rem;">
+              Total Paid: <span style="display:inline-block; min-width:120px; font-weight:700;">${formatCurrency(o.total_payable)}</span>
+            </h3>
+          </div>
+        </div>
+
+        <!-- Note footer on receipt -->
+        <div style="border-top: 1px solid rgba(0,0,0,0.05); padding-top: 2rem; margin-top: 2rem; text-align: center; font-size: 0.75rem; opacity: 0.65; font-style: italic;">
+          Thank you for choosing Abharana by Lakshmi Priya. Sanitized cases must be returned post inspection for security deposits releases.
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

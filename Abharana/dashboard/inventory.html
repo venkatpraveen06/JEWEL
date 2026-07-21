@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Inventory CRUD | Abharana by Lakshmi</title>
+  <!-- Style Links -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <!-- Third Party Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Sticky Top Header -->
+  <header class="scrolled">
+    <div class="container">
+      <nav class="navbar" style="padding: 0.8rem 0;">
+        <a href="/index.html" class="nav-brand">Abharana</a>
+        <div class="nav-icons">
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+          <a href="/index.html" class="btn btn-gold" onclick="logoutUser()" style="padding: 0.5rem 1.2rem; font-size: 0.7rem;">Logout</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Dashboard layout wrapper -->
+  <div class="dashboard-wrapper" id="admin-dashboard-view">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="db-sidebar">
+      <div class="db-sidebar-brand">
+        <h3>Abharana Admin</h3>
+        <p>Luxury Command Panel</p>
+      </div>
+      <ul class="db-menu">
+        <li class="db-menu-item active"><a href="/dashboard/inventory.html"><i class="fas fa-gem"></i> Inventory (CRUD)</a></li>
+        <li class="db-menu-item"><a href="/dashboard/orders.html"><i class="fas fa-shopping-bag"></i> Orders List</a></li>
+        <li class="db-menu-item"><a href="/dashboard/customers.html"><i class="fas fa-users"></i> Customer Roster</a></li>
+        <li class="db-menu-item"><a href="/dashboard/reviews.html"><i class="fas fa-star"></i> Reviews Moderation</a></li>
+        <li class="db-menu-item"><a href="/dashboard/coupons.html"><i class="fas fa-percentage"></i> Coupons Code</a></li>
+        <li class="db-menu-item"><a href="/dashboard/banners.html"><i class="fas fa-image"></i> Banners & Sliders</a></li>
+        <li class="db-menu-item"><a href="/dashboard/reports.html"><i class="fas fa-chart-line"></i> Sales Reports</a></li>
+        <li class="db-menu-item"><a href="/dashboard/settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="db-main">
+      
+      <!-- Top greeting navbar -->
+      <div class="db-navbar">
+        <div class="db-navbar-title">
+          <h2>Luxury Catalogue Manager</h2>
+          <p>Add, edit, or remove premium jewellery assets from the customer frontend.</p>
+        </div>
+        <div class="db-navbar-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('inventory-form').reset(); document.getElementById('prod-id').value=''; document.getElementById('modal-form-title').textContent='Add Premium Jewellery'; document.getElementById('add-product-modal').classList.add('active')" style="font-size:0.75rem; padding:0.6rem 1.5rem;"><i class="fas fa-plus" style="margin-right:8px;"></i> Add New Piece</button>
+        </div>
+      </div>
+
+      <!-- Stats Summary Cards Grid -->
+      <div class="stats-grid">
+        <div class="stats-card">
+          <div class="stats-info">
+            <h4>Total Revenue</h4>
+            <span class="stats-val" id="stat-revenue">Rs. 0</span>
+          </div>
+          <div class="stats-icon"><i class="fas fa-coins"></i></div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-info">
+            <h4>Total Bookings</h4>
+            <span class="stats-val" id="stat-orders">0</span>
+          </div>
+          <div class="stats-icon"><i class="fas fa-calendar-check"></i></div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-info">
+            <h4>Active Clients</h4>
+            <span class="stats-val" id="stat-customers">0</span>
+          </div>
+          <div class="stats-icon"><i class="fas fa-users"></i></div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-info">
+            <h4>Inventory Units</h4>
+            <span class="stats-val" id="stat-items">0</span>
+          </div>
+          <div class="stats-icon"><i class="fas fa-gem"></i></div>
+        </div>
+      </div>
+
+      <!-- Product List Table -->
+      <div class="table-responsive">
+        <table class="db-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>SKU</th>
+              <th>Jewellery Name</th>
+              <th>Category</th>
+              <th>Rental Price</th>
+              <th>Security Deposit</th>
+              <th>Stock Qty</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-inventory-tbody">
+            <!-- Populated dynamically via js/dashboard.js -->
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Modal overlay: Add / Edit Product CRUD Form -->
+  <div class="modal-overlay" id="add-product-modal">
+    <div class="modal-content crud-modal-content" style="max-width: 750px; padding: 2.2rem;">
+      <button class="modal-close" onclick="document.getElementById('add-product-modal').classList.remove('active')"><i class="fas fa-times"></i></button>
+      
+      <h3 class="modal-title" id="modal-form-title" style="text-align: left; font-size: 1.45rem; border-bottom: 1.5px solid var(--primary-gold); padding-bottom: 5px; margin-bottom: 1.5rem;">Add Premium Jewellery</h3>
+      
+      <form id="inventory-form">
+        <!-- Hidden input for ID when editing -->
+        <input type="hidden" id="prod-id">
+
+        <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem; margin-bottom: 1.2rem;">
+          
+          <!-- Column 1 -->
+          <div>
+            <div class="form-group">
+              <label>Jewellery Name *</label>
+              <input type="text" id="prod-name" class="form-control" required placeholder="e.g. Nizam Heritage Emerald Choker">
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="form-group">
+                <label>Category *</label>
+                <select id="prod-cat" class="form-control" required>
+                  <option value="Bridal Sets">Bridal Sets</option>
+                  <option value="Temple Jewellery">Temple Jewellery</option>
+                  <option value="Antique Jewellery">Antique Jewellery</option>
+                  <option value="Polki Collection">Polki Collection</option>
+                  <option value="Victorian Jewellery">Victorian Jewellery</option>
+                  <option value="Emerald Collection">Emerald Collection</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Subcategory</label>
+                <input type="text" id="prod-subcat" class="form-control" placeholder="e.g. Choker, Haram, Bangles">
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+              <div class="form-group">
+                <label>Rental Rate *</label>
+                <input type="number" id="prod-price" class="form-control" required placeholder="Rs. Rate">
+              </div>
+              <div class="form-group">
+                <label>Security Deposit *</label>
+                <input type="number" id="prod-deposit" class="form-control" required placeholder="Rs. Deposit">
+              </div>
+              <div class="form-group">
+                <label>Available Qty *</label>
+                <input type="number" id="prod-qty" class="form-control" required min="1" value="2">
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="form-group">
+                <label>Color Accent</label>
+                <input type="text" id="prod-color" class="form-control" placeholder="e.g. Green, Red, Gold">
+              </div>
+              <div class="form-group">
+                <label>Occasion</label>
+                <select id="prod-occasion" class="form-control">
+                  <option value="Wedding">Wedding</option>
+                  <option value="Reception">Reception</option>
+                  <option value="Engagement">Engagement</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2 (Metadata & Specs) -->
+          <div>
+            <div class="form-group">
+              <label>Style Setting</label>
+              <input type="text" id="prod-style" class="form-control" placeholder="e.g. Polki Kundan, Temple Kemps">
+            </div>
+            <div class="form-group">
+              <label>Collection Name</label>
+              <input type="text" id="prod-collection" class="form-control" placeholder="e.g. Nizam Splendor">
+            </div>
+            <div class="form-group">
+              <label>Description *</label>
+              <textarea id="prod-desc" class="form-control" rows="4" required placeholder="Describe detailing, metal settings..." style="resize:none; font-family:var(--font-body);"></textarea>
+            </div>
+
+            <!-- Toggle check switches -->
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top: 1rem;">
+              <label class="switch-control">
+                <input type="checkbox" id="prod-avail" class="switch-input" checked>
+                <span class="switch-slider"></span>
+                <span style="font-size:0.8rem; font-weight:600;">Available for booking</span>
+              </label>
+              <label class="switch-control">
+                <input type="checkbox" id="prod-feat" class="switch-input">
+                <span class="switch-slider"></span>
+                <span style="font-size:0.8rem; font-weight:600;">Featured Collection Card</span>
+              </label>
+              <label class="switch-control">
+                <input type="checkbox" id="prod-trend" class="switch-input">
+                <span class="switch-slider"></span>
+                <span style="font-size:0.8rem; font-weight:600;">Trending Homepage Item</span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="border-top:1px solid rgba(0,0,0,0.05); padding-top:1.2rem; display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline-white" style="border:1px solid rgba(0,0,0,0.1); color:var(--primary-black);" onclick="document.getElementById('add-product-modal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/products.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

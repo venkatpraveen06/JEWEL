@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Ananya Rao",
+    "rating": 5,
+    "comment": "Beautiful jewellery and excellent service. The Polki Choker looked so authentic and premium on my wedding day!",
+    "approved": true
+  },
+  {
+    "id": 2,
+    "name": "Mounika Reddy",
+    "rating": 5,
+    "comment": "My wedding look became unforgettable. Highly recommend the Temple Jewellery set. It was sanitized and felt brand new.",
+    "approved": true
+  },
+  {
+    "id": 3,
+    "name": "Sravanthi K.",
+    "rating": 5,
+    "comment": "Affordable and premium. Renting from Abharana saved us lakhs and the styling support was phenomenal.",
+    "approved": true
+  }
+]

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist | Abharana by Lakshmi</title>
+  <!-- Style Links -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <!-- Third Party Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Header -->
+  <header class="scrolled">
+    <div class="container">
+      <nav class="navbar" id="main-navbar">
+        <a href="/index.html" class="nav-brand">Abharana</a>
+        <ul class="nav-links">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/shop.html">Shop</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+          <button class="nav-icon-btn" id="search-btn"><i class="fas fa-search"></i></button>
+          <button class="nav-icon-btn" id="wishlist-btn" style="color:var(--primary-gold);"><i class="fas fa-heart"></i><span class="wishlist-count">0</span></button>
+          <button class="nav-icon-btn" id="cart-btn"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+          <button class="nav-icon-btn" id="profile-btn"><i class="far fa-user"></i></button>
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Backdrop & Drawers -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  
+  <div class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>Shopping Cart</h3>
+      <button class="drawer-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="drawer-footer-row">
+        <span class="lbl">Estimated Total:</span>
+        <span class="val" id="drawer-subtotal-val">Rs. 0</span>
+      </div>
+      <button class="btn btn-gold" onclick="window.location.href='/cart.html'" style="width: 100%; margin-bottom: 10px;">View Detailed Cart</button>
+      <button class="btn btn-primary" onclick="window.location.href='/checkout.html'" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay">
+    <button class="search-close" id="search-close"><i class="fas fa-times"></i></button>
+    <div class="search-box">
+      <input type="text" class="search-input" id="global-search-input" placeholder="Search our premium archives...">
+    </div>
+  </div>
+
+  <!-- Wishlist Section -->
+  <section class="section-padding" style="padding-top: 140px; background-color: var(--primary-ivory); min-height: 70vh;">
+    <div class="container">
+      <h1 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--primary-maroon-dark); text-transform: uppercase; margin-bottom: 2.5rem; text-align: center;">Saved Masterpieces</h1>
+      
+      <div id="wishlist-products-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem;">
+        <!-- Loaded dynamically via js/wishlist.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <a href="/index.html" class="nav-brand" style="font-size: 2rem; display: block; margin-bottom: 15px;">Abharana</a>
+          <p>Abharana by Lakshmi premium occasion rentals delivers customized royal jewellery archives for brides across Hyderabad.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Collections</h3>
+          <ul>
+            <li><a href="/shop.html?category=Bridal%20Sets">Bridal Sets</a></li>
+            <li><a href="/shop.html?category=Temple%20Jewellery">Temple Kemp</a></li>
+            <li><a href="/shop.html?category=Antique%20Jewellery">Antique Gold</a></li>
+            <li><a href="/shop.html?category=Polki%20Collection">Nizam Polki</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/policies.html">Terms of Service</a></li>
+            <li><a href="/policies.html#refund">Refund Policies</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-newsletter">
+          <h3>Locate Us</h3>
+          <p>Luxurious Studio, Road No 10, Banjara Hills, Hyderabad - 500034</p>
+          <p>+91 91234 56789</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Abharana by Lakshmi Priya. All Rights Reserved.</span>
+        <span>Premium Frontend Design (Hyderabad)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/products.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/wishlist.js"></script>
+</body>
+</html>

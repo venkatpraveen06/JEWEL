@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard | Abharana by Lakshmi</title>
+  <!-- Style Links -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <!-- Third Party Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Sticky Top Header -->
+  <header class="scrolled">
+    <div class="container">
+      <nav class="navbar" style="padding: 0.8rem 0;">
+        <a href="/index.html" class="nav-brand">Abharana</a>
+        <div class="nav-icons">
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+          <a href="/index.html" class="btn btn-gold" onclick="logoutUser()" style="padding: 0.5rem 1.2rem; font-size: 0.7rem;">Logout</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Dashboard layout wrapper -->
+  <div class="dashboard-wrapper" id="user-dashboard-view">
+    
+    <!-- Sidebar navigation -->
+    <aside class="db-sidebar">
+      <div class="db-sidebar-brand">
+        <h3>My Account</h3>
+        <p>Royal Customer Portal</p>
+      </div>
+      <ul class="db-menu">
+        <li class="db-menu-item active"><a href="#"><i class="fas fa-user-circle"></i> Profile & Orders</a></li>
+        <li class="db-menu-item"><a href="/shop.html"><i class="fas fa-shopping-bag"></i> Browse Shop</a></li>
+        <li class="db-menu-item"><a href="/wishlist.html"><i class="fas fa-heart"></i> Full Wishlist</a></li>
+        <li class="db-menu-item"><a href="/index.html"><i class="fas fa-home"></i> Back to Home</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Panel Area -->
+    <main class="db-main">
+      
+      <!-- Greeting Bar -->
+      <div class="db-navbar">
+        <div class="db-navbar-title">
+          <h2>Welcome, <span id="user-greeting-name">Royal Guest</span>!</h2>
+          <p>View your active bridal bookings and manage your styling details.</p>
+        </div>
+      </div>
+
+      <!-- Tab content split: Orders history and Profile details -->
+      <div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: start;">
+        
+        <!-- Left: Orders List -->
+        <div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--primary-maroon-dark); text-transform: uppercase; margin-bottom: 1.2rem;">My Bookings History</h3>
+          <div class="table-responsive">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Order Date</th>
+                  <th>Jewellery Details</th>
+                  <th>Event Date Range</th>
+                  <th>Paid Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="user-orders-tbody">
+                <!-- Loaded dynamically via js/dashboard.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Profile Form & Wishlist short list -->
+        <div>
+          
+          <!-- Profile Box -->
+          <div style="background-color: var(--primary-ivory-light); padding: 1.8rem; border-radius: var(--border-radius-md); border: 1px solid rgba(74,30,30,0.05); margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary-maroon-dark); text-transform: uppercase; border-bottom: 1.5px solid var(--primary-gold); padding-bottom: 5px; margin-bottom: 1.2rem;">Edit Royal Profile</h3>
+            
+            <form id="user-profile-form">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="prof-name" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="prof-email" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Mobile Number (Cannot Change)</label>
+                <input type="tel" id="prof-phone" class="form-control" readonly style="opacity: 0.6; background-color: var(--primary-ivory-dark);">
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.75rem; padding: 0.7rem;">Save Changes</button>
+            </form>
+          </div>
+
+          <!-- Wishlist Snapshot -->
+          <div style="background-color: var(--primary-ivory-light); padding: 1.8rem; border-radius: var(--border-radius-md); border: 1px solid rgba(74,30,30,0.05);">
+            <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary-maroon-dark); text-transform: uppercase; border-bottom: 1.5px solid var(--primary-gold); padding-bottom: 5px; margin-bottom: 1.2rem;">Wishlist Snapshot</h3>
+            <div id="user-wishlist-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px;">
+              <!-- Loaded dynamically via js/dashboard.js -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/products.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

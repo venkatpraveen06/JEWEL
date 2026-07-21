@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Abharana by Lakshmi</title>
+  <!-- Style Links -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <!-- Third Party Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Header -->
+  <header class="scrolled">
+    <div class="container">
+      <nav class="navbar" id="main-navbar">
+        <a href="/index.html" class="nav-brand">Abharana</a>
+        <ul class="nav-links">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/shop.html" style="color:var(--primary-gold);">Shop</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+          <button class="nav-icon-btn" id="search-btn"><i class="fas fa-search"></i></button>
+          <button class="nav-icon-btn" id="wishlist-btn"><i class="far fa-heart"></i><span class="wishlist-count">0</span></button>
+          <button class="nav-icon-btn" id="cart-btn"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+          <button class="nav-icon-btn" id="profile-btn"><i class="far fa-user"></i></button>
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Backdrop & Drawers -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  
+  <div class="drawer" id="wishlist-drawer">
+    <div class="drawer-header">
+      <h3>My Wishlist</h3>
+      <button class="drawer-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body"></div>
+  </div>
+
+  <div class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>Shopping Cart</h3>
+      <button class="drawer-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="drawer-footer-row">
+        <span class="lbl">Estimated Total:</span>
+        <span class="val" id="drawer-subtotal-val">Rs. 0</span>
+      </div>
+      <button class="btn btn-gold" onclick="window.location.href='/cart.html'" style="width: 100%; margin-bottom: 10px;">View Detailed Cart</button>
+      <button class="btn btn-primary" onclick="window.location.href='/checkout.html'" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay">
+    <button class="search-close" id="search-close"><i class="fas fa-times"></i></button>
+    <div class="search-box">
+      <input type="text" class="search-input" id="global-search-input" placeholder="Search our premium archives...">
+    </div>
+  </div>
+
+  <!-- Product Details Main Layout -->
+  <section class="section-padding" style="padding-top: 140px; background-color: var(--primary-ivory);">
+    <div class="container" id="product-detail-container">
+      <!-- Loaded dynamically via js block -->
+    </div>
+  </section>
+
+  <!-- Related Products Section -->
+  <section class="section-padding" style="background-color: var(--primary-ivory-light); border-top: 1px solid rgba(74,30,30,0.05);">
+    <div class="container">
+      <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 2.5rem; text-transform: uppercase; color: var(--primary-maroon-dark); text-align: center;">Related Masterpieces</h3>
+      
+      <div id="related-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <a href="/index.html" class="nav-brand" style="font-size: 2rem; display: block; margin-bottom: 15px;">Abharana</a>
+          <p>Abharana by Lakshmi premium occasion rentals delivers customized royal jewellery archives for brides across Hyderabad.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Collections</h3>
+          <ul>
+            <li><a href="/shop.html?category=Bridal%20Sets">Bridal Sets</a></li>
+            <li><a href="/shop.html?category=Temple%20Jewellery">Temple Kemp</a></li>
+            <li><a href="/shop.html?category=Antique%20Jewellery">Antique Gold</a></li>
+            <li><a href="/shop.html?category=Polki%20Collection">Nizam Polki</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/policies.html">Terms of Service</a></li>
+            <li><a href="/policies.html#refund">Refund Policies</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-newsletter">
+          <h3>Locate Us</h3>
+          <p>Luxurious Studio, Road No 10, Banjara Hills, Hyderabad - 500034</p>
+          <p>+91 91234 56789</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Abharana by Lakshmi Priya. All Rights Reserved.</span>
+        <span>Premium Frontend Design (Hyderabad)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/products.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const prodId = urlParams.get('id');
+      if (!prodId) {
+        window.location.href = '/shop.html';
+        return;
+      }
+
+      const p = getProductById(prodId);
+      if (!p) {
+        document.getElementById('product-detail-container').innerHTML = `
+          <div style="text-align: center; padding: 4rem 0;">
+            <h3>Product Not Found</h3>
+            <button class="btn btn-gold" onclick="window.location.href='/shop.html'" style="margin-top: 15px;">Return to Shop</button>
+          </div>
+        `;
+        return;
+      }
+
+      // Render Product Layout
+      const detailContainer = document.getElementById('product-detail-container');
+      detailContainer.innerHTML = `
+        <div style="display: grid; grid-template-columns: 1.1fr 1.2fr; gap: 3.5rem;">
+          
+          <!-- Product Left Gallery -->
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            
+            <!-- Main Display Image -->
+            <div style="position: relative; overflow: hidden; border-radius: var(--border-radius-md); border: 1.5px solid var(--primary-gold); height: 500px; background-color: var(--primary-ivory-dark);">
+              <img id="main-product-img" src="${p.images[0]}" style="width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow);" alt="${p.name}">
+              
+              <!-- 360 viewer placeholder overlay button -->
+              <button onclick="trigger360Mock()" style="position: absolute; bottom: 15px; left: 15px; background: var(--bg-dark-glass); color:#fff; border: 1px solid var(--primary-gold); border-radius: var(--border-radius-sm); padding: 5px 12px; font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-sync"></i> 360&deg; Preview
+              </button>
+            </div>
+
+            <!-- Image Thumbnails Grid -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+              ${p.images.map((img, index) => `
+                <img src="${img}" style="width:100%; height:80px; object-fit:cover; border-radius: var(--border-radius-sm); cursor: pointer; border: 1.5px solid ${index === 0 ? 'var(--primary-gold)' : 'transparent'}; opacity: ${index === 0 ? '1' : '0.7'};" onclick="switchMainImage('${img}', this)" alt="${p.name} thumb ${index}">
+              `).join('')}
+            </div>
+
+          </div>
+
+          <!-- Product Details Right Info -->
+          <div>
+            <span class="card-category" style="margin-bottom: 5px; display: block;">${p.category} | SKU: ${p.sku}</span>
+            <h1 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--primary-maroon-dark); margin-bottom: 1rem; line-height: 1.2;">${p.name}</h1>
+            
+            <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary-maroon-dark); margin-bottom: 1.5rem;">
+              ${formatCurrency(p.rental_price)} <span style="font-size: 0.9rem; font-weight: 400; opacity: 0.7;"> / Event (3 Days)</span>
+            </div>
+
+            <p style="font-size: 0.95rem; opacity: 0.85; margin-bottom: 2rem; text-align: justify;">${p.description}</p>
+            
+            <div style="background-color: var(--primary-ivory-dark); padding: 1.5rem; border-radius: var(--border-radius-md); border: 1px solid rgba(74,30,30,0.05); margin-bottom: 2rem;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div>
+                  <h4 style="font-size: 0.8rem; text-transform: uppercase; opacity: 0.6; margin-bottom: 5px;">Security Deposit (Refundable)</h4>
+                  <p style="font-size: 1.25rem; font-weight: 700; color: var(--primary-black);">${formatCurrency(p.security_deposit)}</p>
+                </div>
+                <div>
+                  <h4 style="font-size: 0.8rem; text-transform: uppercase; opacity: 0.6; margin-bottom: 5px;">Style Archive</h4>
+                  <p style="font-size: 1.1rem; font-weight: 600;">${p.style}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Booking form parameters -->
+            <div style="margin-bottom: 2rem; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 1.5rem;">
+              <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                
+                <!-- Duration selection -->
+                <div>
+                  <label style="font-size:0.75rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:5px;">Rental Duration</label>
+                  <select id="rental-duration-select" class="form-control" onchange="calculateProductSubtotal(${p.rental_price}, ${p.security_deposit})">
+                    <option value="3">3 Days (Base Rental)</option>
+                    <option value="4">4 Days (+20% Rental)</option>
+                    <option value="5">5 Days (+40% Rental)</option>
+                    <option value="7">7 Days (+80% Rental)</option>
+                    <option value="10">10 Days (+120% Rental)</option>
+                    <option value="14">14 Days (+180% Rental)</option>
+                  </select>
+                </div>
+
+                <!-- Quantity -->
+                <div>
+                  <label style="font-size:0.75rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:5px;">Quantity</label>
+                  <input type="number" id="rental-qty" class="form-control" min="1" max="${p.quantity}" value="1" onchange="calculateProductSubtotal(${p.rental_price}, ${p.security_deposit})">
+                </div>
+
+              </div>
+
+              <!-- Inline Date Picker (Calendar UI Mock) -->
+              <div style="margin-bottom: 1.5rem;">
+                <label style="font-size:0.75rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:5px;">Select Event Date</label>
+                <div style="display: flex; gap: 10px;">
+                  <input type="date" id="event-date-picker" class="form-control" onchange="checkAvailabilityMock()" style="flex-grow: 1;">
+                  <div id="availability-status" style="display: none; padding: 0.6rem 1rem; border-radius: var(--border-radius-sm); font-size: 0.8rem; font-weight: 700; align-items: center; justify-content: center; gap: 8px;">
+                    <i class="fas fa-check-circle"></i> Available
+                  </div>
+                </div>
+              </div>
+
+              <!-- Price Box Display -->
+              <div id="price-math-box" style="background: rgba(214, 175, 55, 0.08); border: 1.5px solid var(--primary-gold); border-radius: var(--border-radius-sm); padding: 1.2rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <div>
+                  <span style="font-size: 0.75rem; opacity: 0.6;">Total Rental Cost:</span>
+                  <div id="price-math-rental" style="font-size: 1.25rem; font-weight: 700; color: var(--primary-maroon-dark);">${formatCurrency(p.rental_price)}</div>
+                </div>
+                <div style="text-align: right;">
+                  <span style="font-size: 0.75rem; opacity: 0.6;">Total Refundable Deposit:</span>
+                  <div id="price-math-deposit" style="font-size: 1.25rem; font-weight: 700;">${formatCurrency(p.security_deposit)}</div>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div style="display: flex; gap: 10px;">
+                <button class="btn btn-primary" onclick="rentNowProduct(${p.id})" style="flex-grow: 1;">Rent Now</button>
+                <button class="btn btn-gold" onclick="addToCartProduct(${p.id})" style="padding: 1rem 1.8rem;"><i class="fas fa-shopping-bag" style="margin-right:8px;"></i> Add to Cart</button>
+                <button class="btn btn-secondary" onclick="toggleWishlistItem(${p.id}); setTimeout(renderProductWishlistBtn, 500);" id="prod-wish-btn" style="padding: 1rem 1.5rem;"></button>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      `;
+
+      renderRelatedProducts(p);
+      renderProductWishlistBtn();
+    });
+
+    // switch gallery thumbnail
+    function switchMainImage(src, element) {
+      document.getElementById('main-product-img').src = src;
+      // Reset borders of siblings
+      element.parentElement.querySelectorAll('img').forEach(el => {
+        el.style.borderColor = 'transparent';
+        el.style.opacity = '0.7';
+      });
+      element.style.borderColor = 'var(--primary-gold)';
+      element.style.opacity = '1';
+    }
+
+    // Related products grid
+    function renderRelatedProducts(currProd) {
+      const relatedGrid = document.getElementById('related-grid');
+      if (!relatedGrid) return;
+
+      const products = getAllProducts();
+      // Filter related items in same category, exclude current item
+      const related = products.filter(p => p.category === currProd.category && p.id !== currProd.id).slice(0, 4);
+
+      if (related.length === 0) {
+        relatedGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; opacity: 0.5;">No other items in this collection currently.</p>`;
+        return;
+      }
+
+      relatedGrid.innerHTML = related.map(p => `
+        <div class="jewellery-card" style="font-size: 0.85rem;">
+          <div class="card-img-container" style="padding-bottom: 95%;">
+            <img src="${p.images[0]}" class="card-img" alt="${p.name}">
+          </div>
+          <div class="card-body" style="padding: 1rem;">
+            <h4 style="font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: 5px;">${p.name}</h4>
+            <div style="font-weight:700; color:var(--primary-maroon-dark);">${formatCurrency(p.rental_price)}</div>
+            <button class="btn btn-gold" style="padding: 0.4rem; font-size:0.65rem; width:100%; margin-top:8px;" onclick="window.location.href='/product.html?id=${p.id}'">View details</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Availability calendar simulation
+    function checkAvailabilityMock() {
+      const picker = document.getElementById('event-date-picker');
+      const status = document.getElementById('availability-status');
+      if (!picker || !status) return;
+
+      if (picker.value) {
+        status.style.display = 'inline-flex';
+        status.style.backgroundColor = 'rgba(46, 125, 50, 0.1)';
+        status.style.color = 'var(--color-success)';
+        status.style.border = '1px solid rgba(46,125,50,0.3)';
+        showToast('Jewellery is AVAILABLE for booking on your selected date!', 'success');
+      } else {
+        status.style.display = 'none';
+      }
+    }
+
+    // Subtotal calculation per day selectors
+    function calculateProductSubtotal(baseRate, baseDeposit) {
+      const days = parseInt(document.getElementById('rental-duration-select').value);
+      const qty = parseInt(document.getElementById('rental-qty').value) || 1;
+
+      // Price math logic: baseRate is for 3 days. Any extra days add proportional rental cost.
+      // E.g., 3 days = baseRate. 4 days = baseRate * 1.2. 5 days = baseRate * 1.4, etc.
+      let dayMultiplier = 1.0;
+      if (days === 4) dayMultiplier = 1.2;
+      else if (days === 5) dayMultiplier = 1.4;
+      else if (days === 7) dayMultiplier = 1.8;
+      else if (days === 10) dayMultiplier = 2.2;
+      else if (days === 14) dayMultiplier = 2.8;
+
+      const totalRental = Math.round(baseRate * dayMultiplier * qty);
+      const totalDeposit = baseDeposit * qty;
+
+      document.getElementById('price-math-rental').textContent = formatCurrency(totalRental);
+      document.getElementById('price-math-deposit').textContent = formatCurrency(totalDeposit);
+    }
+
+    // Wishlist button state refresh
+    function renderProductWishlistBtn() {
+      const btn = document.getElementById('prod-wish-btn');
+      if (!btn) return;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const prodId = parseInt(urlParams.get('id'));
+      const wishlist = JSON.parse(localStorage.getItem('abharana_wishlist')) || [];
+
+      if (wishlist.includes(prodId)) {
+        btn.innerHTML = '<i class="fas fa-heart text-gold" style="color:var(--primary-gold);"></i> Wishlisted';
+      } else {
+        btn.innerHTML = '<i class="far fa-heart"></i> Add to Wishlist';
+      }
+    }
+
+    // Add to Cart from Details
+    function addToCartProduct(id) {
+      const p = getProductById(id);
+      const days = parseInt(document.getElementById('rental-duration-select').value);
+      const qty = parseInt(document.getElementById('rental-qty').value) || 1;
+      const eventDate = document.getElementById('event-date-picker').value;
+
+      if (!eventDate) {
+        showToast('Please select your Event Date before booking.', 'warning');
+        return;
+      }
+
+      let cart = JSON.parse(localStorage.getItem('abharana_cart')) || [];
+      const existing = cart.find(item => item.id === p.id);
+
+      if (existing) {
+        existing.quantity += qty;
+        existing.rental_days = days;
+      } else {
+        cart.push({
+          id: p.id,
+          name: p.name,
+          rental_price: p.rental_price,
+          security_deposit: p.security_deposit,
+          image: p.images[0],
+          quantity: qty,
+          rental_days: days,
+          event_date: eventDate
+        });
+      }
+
+      localStorage.setItem('abharana_cart', JSON.stringify(cart));
+      showToast('Added to Cart Drawer!', 'success');
+      updateBadgeCounts();
+    }
+
+    function rentNowProduct(id) {
+      const eventDate = document.getElementById('event-date-picker').value;
+      if (!eventDate) {
+        showToast('Please select your Event Date before booking.', 'warning');
+        return;
+      }
+      addToCartProduct(id);
+      setTimeout(() => {
+        window.location.href = '/cart.html';
+      }, 800);
+    }
+
+    function trigger360Mock() {
+      showToast('Loading 360-Degree Interactive Viewer... Drag mouse left/right to rotate.', 'warning');
+    }
+  </script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="/js/animations.js"></script>
+</body>
+</html>

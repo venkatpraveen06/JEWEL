@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Premium Jewellery Archives | Abharana by Lakshmi</title>
+  <!-- Style Links -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <!-- Third Party Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Header -->
+  <header class="scrolled">
+    <div class="container">
+      <nav class="navbar" id="main-navbar">
+        <a href="/index.html" class="nav-brand">Abharana</a>
+        <ul class="nav-links">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/shop.html" style="color:var(--primary-gold);">Shop</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+          <button class="nav-icon-btn" id="search-btn"><i class="fas fa-search"></i></button>
+          <button class="nav-icon-btn" id="wishlist-btn"><i class="far fa-heart"></i><span class="wishlist-count">0</span></button>
+          <button class="nav-icon-btn" id="cart-btn"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></button>
+          <button class="nav-icon-btn" id="profile-btn"><i class="far fa-user"></i></button>
+          <button class="nav-icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Backdrop & Drawers -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  
+  <div class="drawer" id="wishlist-drawer">
+    <div class="drawer-header">
+      <h3>My Wishlist</h3>
+      <button class="drawer-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body"></div>
+  </div>
+
+  <div class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>Shopping Cart</h3>
+      <button class="drawer-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="drawer-footer-row">
+        <span class="lbl">Estimated Total:</span>
+        <span class="val" id="drawer-subtotal-val">Rs. 0</span>
+      </div>
+      <button class="btn btn-gold" onclick="window.location.href='/cart.html'" style="width: 100%; margin-bottom: 10px;">View Detailed Cart</button>
+      <button class="btn btn-primary" onclick="window.location.href='/checkout.html'" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay">
+    <button class="search-close" id="search-close"><i class="fas fa-times"></i></button>
+    <div class="search-box">
+      <input type="text" class="search-input" id="global-search-input" placeholder="Search our premium archives...">
+    </div>
+  </div>
+
+  <!-- Auth modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="auth-modal-close"><i class="fas fa-times"></i></button>
+      <h3 class="modal-title" id="auth-title">Login / Register</h3>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-phone">Enter Mobile Number</label>
+          <input type="tel" id="login-phone" class="form-control" placeholder="e.g. 9123456789" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Verification OTP</button>
+      </form>
+      <div id="otp-section" style="display: none;">
+        <form id="otp-form">
+          <div class="form-group">
+            <label for="otp-val">Enter 6-digit OTP</label>
+            <input type="text" id="otp-val" class="form-control" placeholder="Use 123456" maxlength="6" required>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%;">Verify & Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shop Section Container -->
+  <section class="section-padding" style="padding-top: 120px; background-color: var(--primary-ivory);">
+    <div class="container">
+      
+      <div style="display: grid; grid-template-columns: 280px 1fr; gap: 2.5rem;">
+        
+        <!-- Sidebar Filter Panel -->
+        <aside style="background-color: var(--primary-ivory-light); padding: 2rem; border-radius: var(--border-radius-md); border: 1px solid rgba(74,30,30,0.05); height: fit-content;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 1.5rem; text-transform: uppercase; color: var(--primary-maroon-dark); border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 8px;">Filters</h3>
+          
+          <!-- Category -->
+          <div class="form-group">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" class="form-control">
+              <option value="">All Collections</option>
+              <option value="Bridal Sets">Bridal Packages</option>
+              <option value="Temple Jewellery">Temple Heritage</option>
+              <option value="Antique Jewellery">Antique Kemp</option>
+              <option value="Polki Collection">Royal Polki Kundan</option>
+              <option value="Victorian Jewellery">Victorian Fusion</option>
+              <option value="Emerald Collection">Zambian Emeralds</option>
+            </select>
+          </div>
+
+          <!-- Occasion -->
+          <div class="form-group">
+            <label for="filter-occasion">Occasion</label>
+            <select id="filter-occasion" class="form-control">
+              <option value="">All Occasions</option>
+              <option value="Wedding">Wedding</option>
+              <option value="Reception">Reception</option>
+              <option value="Engagement">Engagement</option>
+            </select>
+          </div>
+
+          <!-- Color -->
+          <div class="form-group">
+            <label for="filter-color">Color Accent</label>
+            <select id="filter-color" class="form-control">
+              <option value="">All Colors</option>
+              <option value="Gold">Gold</option>
+              <option value="Green">Green</option>
+              <option value="Red">Red</option>
+              <option value="White">White</option>
+              <option value="Multi-color">Multi-color</option>
+            </select>
+          </div>
+
+          <!-- Price Range Slider -->
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+              <label style="margin-bottom: 0;">Max Rental Price</label>
+              <span id="price-val-label" style="font-size: 0.8rem; font-weight: 700; color: var(--primary-gold-dark);">Rs. 20,000</span>
+            </div>
+            <input type="range" id="price-range" min="1000" max="25000" step="500" value="25000" style="width: 100%; accent-color: var(--primary-gold);">
+          </div>
+
+          <!-- Availability checkbox -->
+          <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+            <input type="checkbox" id="filter-avail" style="accent-color: var(--primary-gold); width: 16px; height: 16px;">
+            <label for="filter-avail" style="margin-bottom: 0; cursor: pointer; text-transform: none; font-size: 0.85rem;">Available Only</label>
+          </div>
+
+          <!-- Action buttons -->
+          <button class="btn btn-gold" id="apply-filters" style="width: 100%; font-size: 0.75rem; padding: 0.7rem; margin-top: 1rem;">Apply Filters</button>
+          <button class="btn btn-outline-white" onclick="document.querySelectorAll('select').forEach(s => s.value=''); document.getElementById('price-range').value=25000; document.getElementById('price-val-label').textContent='Rs. 25,000'; document.getElementById('filter-avail').checked=false; document.getElementById('shop-search').value=''; applyFilters();" style="width: 100%; font-size: 0.75rem; padding: 0.7rem; margin-top: 8px; border-color: rgba(74,30,30,0.1); color: var(--primary-maroon-dark);">Reset Filters</button>
+        </aside>
+
+        <!-- Main Product Grid & Header -->
+        <main>
+          
+          <!-- Shop Toolbar -->
+          <div style="background-color: var(--primary-ivory-light); padding: 1.2rem; border-radius: var(--border-radius-md); border: 1px solid rgba(74,30,30,0.05); margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+            
+            <!-- Search field -->
+            <div style="position: relative; flex-grow: 1; max-width: 400px;">
+              <input type="text" id="shop-search" class="form-control" placeholder="Search collections (e.g. Polki, Temple)..." style="padding-left: 2.2rem;">
+              <i class="fas fa-search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); opacity: 0.4; font-size: 0.85rem;"></i>
+            </div>
+
+            <!-- Sorting & Layout toggles -->
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              
+              <!-- Sort selection -->
+              <select id="shop-sort" class="form-control" style="width: 180px; padding: 0.6rem 1rem;" onchange="applyFilters()">
+                <option value="trending">Sort By: Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+              </select>
+
+              <!-- Layout views -->
+              <div style="display: flex; border: 1px solid rgba(0,0,0,0.1); border-radius: var(--border-radius-sm); overflow: hidden;">
+                <button id="grid-view-btn" class="nav-icon-btn active" style="padding: 8px 12px; font-size: 0.95rem; border-right: 1px solid rgba(0,0,0,0.1); background: #fff; cursor: pointer; color: var(--primary-maroon-dark);"><i class="fas fa-th"></i></button>
+                <button id="list-view-btn" class="nav-icon-btn" style="padding: 8px 12px; font-size: 0.95rem; background: #fff; cursor: pointer; color: var(--primary-maroon-dark);"><i class="fas fa-list"></i></button>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Product Grid/List populated by js/shop.js -->
+          <div id="shop-products-grid">
+            <!-- Hydrated dynamically -->
+          </div>
+
+          <!-- Pagination -->
+          <div id="shop-pagination" style="display: flex; justify-content: center; gap: 10px; margin-top: 3.5rem;">
+            <!-- Hydrated dynamically -->
+          </div>
+
+        </main>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <a href="/index.html" class="nav-brand" style="font-size: 2rem; display: block; margin-bottom: 15px;">Abharana</a>
+          <p>Abharana by Lakshmi premium occasion rentals delivers customized royal jewellery archives for brides across Hyderabad.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Collections</h3>
+          <ul>
+            <li><a href="/shop.html?category=Bridal%20Sets">Bridal Sets</a></li>
+            <li><a href="/shop.html?category=Temple%20Jewellery">Temple Kemp</a></li>
+            <li><a href="/shop.html?category=Antique%20Jewellery">Antique Gold</a></li>
+            <li><a href="/shop.html?category=Polki%20Collection">Nizam Polki</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/policies.html">Terms of Service</a></li>
+            <li><a href="/policies.html#refund">Refund Policies</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-newsletter">
+          <h3>Locate Us</h3>
+          <p>Luxurious Studio, Road No 10, Banjara Hills, Hyderabad - 500034</p>
+          <p>+91 91234 56789</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Abharana by Lakshmi Priya. All Rights Reserved.</span>
+        <span>Premium Frontend Design (Hyderabad)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- QuickView Product Modal Container -->
+  <div class="modal-overlay" id="quickview-modal">
+    <div class="modal-content" style="max-width: 800px; padding: 2.5rem;">
+      <button class="modal-close" onclick="document.getElementById('quickview-modal').classList.remove('active')"><i class="fas fa-times"></i></button>
+      <div id="quickview-modal-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/products.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/shop.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="/js/animations.js"></script>
+</body>
+</html>
